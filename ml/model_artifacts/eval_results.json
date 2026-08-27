@@ -1,0 +1,176 @@
+{
+  "per_issue": {
+    "blur": {
+      "accuracy": 0.878,
+      "precision": 1.0,
+      "recall": 0.4737,
+      "f1": 0.6429,
+      "roc_auc": 0.9599,
+      "confusion_matrix": [
+        [
+          63,
+          0
+        ],
+        [
+          10,
+          9
+        ]
+      ],
+      "feature_importances": {
+        "sharpness": 0.0801,
+        "mean_intensity": 0.0871,
+        "shadow_clip": 0.1021,
+        "highlight_clip": 0.0667,
+        "contrast": 0.0753,
+        "noise": 0.1401,
+        "texture_energy": 0.0648,
+        "sat_mean": 0.0265,
+        "sat_std": 0.0356,
+        "blockiness_ratio": 0.1845,
+        "dead_region_signal": 0.0568,
+        "unique_color_ratio": 0.0805
+      }
+    },
+    "underexposure": {
+      "accuracy": 0.9756,
+      "precision": 0.9286,
+      "recall": 0.9286,
+      "f1": 0.9286,
+      "roc_auc": 0.9989,
+      "confusion_matrix": [
+        [
+          67,
+          1
+        ],
+        [
+          1,
+          13
+        ]
+      ],
+      "feature_importances": {
+        "sharpness": 0.0126,
+        "mean_intensity": 0.3065,
+        "shadow_clip": 0.0906,
+        "highlight_clip": 0.2481,
+        "contrast": 0.123,
+        "noise": 0.0158,
+        "texture_energy": 0.0242,
+        "sat_mean": 0.0148,
+        "sat_std": 0.0255,
+        "blockiness_ratio": 0.0286,
+        "dead_region_signal": 0.0949,
+        "unique_color_ratio": 0.0152
+      }
+    },
+    "overexposure": {
+      "accuracy": 0.9756,
+      "precision": 1.0,
+      "recall": 0.8667,
+      "f1": 0.9286,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          67,
+          0
+        ],
+        [
+          2,
+          13
+        ]
+      ],
+      "feature_importances": {
+        "sharpness": 0.0405,
+        "mean_intensity": 0.3128,
+        "shadow_clip": 0.1766,
+        "highlight_clip": 0.2453,
+        "contrast": 0.0146,
+        "noise": 0.0396,
+        "texture_energy": 0.0184,
+        "sat_mean": 0.0277,
+        "sat_std": 0.059,
+        "blockiness_ratio": 0.0215,
+        "dead_region_signal": 0.0222,
+        "unique_color_ratio": 0.0219
+      }
+    },
+    "noise": {
+      "accuracy": 0.9756,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "roc_auc": 0.9891,
+      "confusion_matrix": [
+        [
+          66,
+          0
+        ],
+        [
+          2,
+          14
+        ]
+      ],
+      "feature_importances": {
+        "sharpness": 0.1912,
+        "mean_intensity": 0.0174,
+        "shadow_clip": 0.0253,
+        "highlight_clip": 0.013,
+        "contrast": 0.0116,
+        "noise": 0.3128,
+        "texture_energy": 0.0731,
+        "sat_mean": 0.0437,
+        "sat_std": 0.0375,
+        "blockiness_ratio": 0.1389,
+        "dead_region_signal": 0.0198,
+        "unique_color_ratio": 0.1158
+      }
+    },
+    "corruption": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          61,
+          0
+        ],
+        [
+          0,
+          21
+        ]
+      ],
+      "feature_importances": {
+        "sharpness": 0.0858,
+        "mean_intensity": 0.0308,
+        "shadow_clip": 0.0989,
+        "highlight_clip": 0.0905,
+        "contrast": 0.0285,
+        "noise": 0.107,
+        "texture_energy": 0.015,
+        "sat_mean": 0.0444,
+        "sat_std": 0.0227,
+        "blockiness_ratio": 0.3003,
+        "dead_region_signal": 0.0123,
+        "unique_color_ratio": 0.164
+      }
+    }
+  },
+  "score_regression": {
+    "mae": 10.753,
+    "feature_importances": {
+      "sharpness": 0.083,
+      "mean_intensity": 0.0629,
+      "shadow_clip": 0.0246,
+      "highlight_clip": 0.0382,
+      "contrast": 0.0961,
+      "noise": 0.0395,
+      "texture_energy": 0.1087,
+      "sat_mean": 0.0176,
+      "sat_std": 0.0194,
+      "blockiness_ratio": 0.4135,
+      "dead_region_signal": 0.0656,
+      "unique_color_ratio": 0.0309
+    }
+  }
+}

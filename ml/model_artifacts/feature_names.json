@@ -1,0 +1,14 @@
+[
+  "sharpness",
+  "mean_intensity",
+  "shadow_clip",
+  "highlight_clip",
+  "contrast",
+  "noise",
+  "texture_energy",
+  "sat_mean",
+  "sat_std",
+  "blockiness_ratio",
+  "dead_region_signal",
+  "unique_color_ratio"
+]

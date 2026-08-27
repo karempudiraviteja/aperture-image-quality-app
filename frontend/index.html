@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aperture — Image Quality Inspector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◎</span>
+    <div>
+      <div class="brand-name">Aperture</div>
+      <div class="brand-sub">Image Quality Inspector</div>
+    </div>
+  </div>
+  <div class="status-chip" id="healthChip">
+    <span class="dot" id="healthDot"></span>
+    <span id="healthText">checking service…</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="panel upload-panel">
+    <h2 class="panel-title"><span class="panel-index">01</span> Submit an image</h2>
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload an image for analysis">
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/bmp,image/tiff" hidden />
+      <div class="dropzone-content" id="dropzoneContent">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="9" cy="9" r="2"/>
+          <path d="M21 15l-5-5L5 21"/>
+        </svg>
+        <p><strong>Drop an image</strong> or click to browse</p>
+        <p class="dropzone-hint">JPEG, PNG, WEBP, BMP, TIFF — up to 15MB</p>
+      </div>
+      <img id="previewImg" class="preview-img" alt="" hidden />
+    </div>
+    <button class="btn-primary" id="analyzeBtn" disabled>Run analysis</button>
+    <p class="error-msg" id="errorMsg" hidden></p>
+  </section>
+
+  <section class="panel results-panel" id="resultsPanel" hidden>
+    <h2 class="panel-title"><span class="panel-index">02</span> Diagnostic readout</h2>
+
+    <div class="readout-grid">
+      <div class="gauge-block">
+        <svg viewBox="0 0 200 120" class="gauge-svg">
+          <path d="M 20 100 A 80 80 0 0 1 180 100" class="gauge-track"/>
+          <path d="M 20 100 A 80 80 0 0 1 180 100" class="gauge-fill" id="gaugeFill"/>
+        </svg>
+        <div class="gauge-readout">
+          <div class="gauge-score" id="gaugeScore">—</div>
+          <div class="gauge-label" id="gaugeLabel">—</div>
+        </div>
+      </div>
+
+      <div class="stats-block">
+        <div class="stats-title">Measured statistics</div>
+        <div class="stat-row" id="statRows"></div>
+      </div>
+    </div>
+
+    <div class="issues-block">
+      <div class="stats-title">Detected issues</div>
+      <div id="issuesList" class="issues-list"></div>
+    </div>
+
+    <div class="explain-block">
+      <div class="stats-title">Explainability — top contributing factors</div>
+      <div id="explainBars" class="explain-bars"></div>
+    </div>
+  </section>
+
+  <section class="panel history-panel">
+    <h2 class="panel-title"><span class="panel-index">03</span> Analysis history</h2>
+    <div id="historyList" class="history-list">
+      <p class="empty-hint">No analyses yet — run one above to see it here.</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
